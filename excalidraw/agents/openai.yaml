@@ -1,0 +1,4 @@
+interface:
+  display_name: "Excalidraw MCP"
+  short_description: "Create and manage Excalidraw diagrams via MCP"
+  default_prompt: "Use $excalidraw to create an interactive architecture diagram and persist it to my Excalidraw+ workspace."

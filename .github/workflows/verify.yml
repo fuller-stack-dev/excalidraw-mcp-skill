@@ -1,0 +1,36 @@
+name: Verify
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  skill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate required files
+        run: |
+          test -f excalidraw/SKILL.md
+          test -f excalidraw/agents/openai.yaml
+          test -f excalidraw/references/install.md
+          test -f excalidraw/references/tools.md
+          test -f excalidraw/references/workflows.md
+          test -f excalidraw/references/sources.md
+          test -x excalidraw/scripts/verify-excalidraw-mcp.sh
+
+      - name: Validate shell syntax
+        run: bash -n excalidraw/scripts/verify-excalidraw-mcp.sh
+
+      - name: Reject local paths and obvious secrets
+        run: |
+          if grep -R -n -E \
+            '(/Users/|C:\\Users\\|BEGIN (RSA|OPENSSH|EC) PRIVATE KEY|gh[opusr]_[A-Za-z0-9]{20,}|Bearer [A-Za-z0-9_-]{20,})' \
+            --exclude-dir=.git .; then
+            echo "Potential private or identifying data found."
+            exit 1
+          fi
