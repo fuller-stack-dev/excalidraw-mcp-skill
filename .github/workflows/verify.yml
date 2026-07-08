@@ -11,7 +11,7 @@ jobs:
   skill:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Validate required files
         run: |
@@ -30,7 +30,8 @@ jobs:
         run: |
           if grep -R -n -E \
             '(/Users/|C:\\Users\\|BEGIN (RSA|OPENSSH|EC) PRIVATE KEY|gh[opusr]_[A-Za-z0-9]{20,}|Bearer [A-Za-z0-9_-]{20,})' \
-            --exclude-dir=.git .; then
+            --exclude-dir=.git \
+            --exclude=verify.yml .; then
             echo "Potential private or identifying data found."
             exit 1
           fi
